@@ -1,0 +1,301 @@
+merchant_id,merchant_name,merchant_category,merchant_city
+MER_00001,Radhakrishnan-Baria,Entertainment,Hyderabad
+MER_00002,Wali and Sons,Shopping,Jaipur
+MER_00003,Balakrishnan LLC,Education,Jaipur
+MER_00004,Majumdar Inc,Healthcare,Jaipur
+MER_00005,"Ram, Ramanathan and Gaba",Entertainment,Bhopal
+MER_00006,Bumb and Sons,Travel,Hyderabad
+MER_00007,Saini Group,Shopping,Hyderabad
+MER_00008,Thaker Inc,Grocery,Lucknow
+MER_00009,Ravi-Pillay,Entertainment,Lucknow
+MER_00010,Ramaswamy-Sharma,Food,Bengaluru
+MER_00011,Rajagopal and Sons,Utilities,Bengaluru
+MER_00012,"Ramesh, Dua and Chad",Grocery,Jaipur
+MER_00013,"Vala, Ramesh and Pathak",Healthcare,Mumbai
+MER_00014,Bhasin-Mitter,Entertainment,Mumbai
+MER_00015,"Mangat, Kumar and Mital",Grocery,Pune
+MER_00016,"Bansal, Sastry and Sankar",Healthcare,Pune
+MER_00017,Hegde-Mohan,Entertainment,Indore
+MER_00018,"Gulati, Kar and Saha",Healthcare,Pune
+MER_00019,Anand-Mittal,Healthcare,Pune
+MER_00020,"Puri, Ganesh and Setty",Grocery,Hyderabad
+MER_00021,Dayal and Sons,Shopping,Bhopal
+MER_00022,Desai-Saraf,Entertainment,Bhopal
+MER_00023,Chakrabarti LLC,Entertainment,Pune
+MER_00024,Kumer and Sons,Grocery,Indore
+MER_00025,Devan-Oza,Entertainment,Indore
+MER_00026,"Nagi, Lata and Dora",Entertainment,Lucknow
+MER_00027,Varma PLC,Grocery,Bengaluru
+MER_00028,"Baral, Walla and Tailor",Travel,Indore
+MER_00029,"Chaudhari, Reddy and Divan",Shopping,Delhi
+MER_00030,"Khatri, Mukhopadhyay and Chad",Grocery,Indore
+MER_00031,"Rai, Lall and Kannan",Grocery,Indore
+MER_00032,Nigam and Sons,Healthcare,Hyderabad
+MER_00033,Manda Group,Shopping,Mumbai
+MER_00034,Pau Ltd,Entertainment,Jabalpur
+MER_00035,Patla PLC,Shopping,Pune
+MER_00036,Kar and Sons,Food,Pune
+MER_00037,Jain-Banerjee,Food,Lucknow
+MER_00038,"Khosla, Brahmbhatt and Brar",Utilities,Lucknow
+MER_00039,"Pau, Wadhwa and Tata",Food,Lucknow
+MER_00040,Bala-Prakash,Shopping,Delhi
+MER_00041,"Loke, Pingle and Sibal",Grocery,Delhi
+MER_00042,"Ramakrishnan, Luthra and Tata",Education,Mumbai
+MER_00043,Setty-Ratti,Shopping,Lucknow
+MER_00044,"Loyal, Nayak and Iyengar",Education,Bhopal
+MER_00045,Khatri-Sarkar,Utilities,Bengaluru
+MER_00046,Sodhi-Madan,Education,Hyderabad
+MER_00047,Raju-Thakkar,Shopping,Jabalpur
+MER_00048,Bhatt-Sankar,Travel,Indore
+MER_00049,Mand and Sons,Entertainment,Jaipur
+MER_00050,Goel LLC,Grocery,Hyderabad
+MER_00051,Pingle-Bains,Healthcare,Jaipur
+MER_00052,"Anand, Natarajan and Mohan",Education,Mumbai
+MER_00053,"Chahal, Om and Goyal",Grocery,Hyderabad
+MER_00054,Dhar-Naidu,Utilities,Pune
+MER_00055,Raj-Ranganathan,Healthcare,Hyderabad
+MER_00056,Sekhon-Gopal,Grocery,Lucknow
+MER_00057,Khatri Inc,Grocery,Jaipur
+MER_00058,Majumdar-Deshpande,Healthcare,Hyderabad
+MER_00059,Pillai Ltd,Grocery,Jabalpur
+MER_00060,"Dani, Lata and Golla",Utilities,Pune
+MER_00061,Das-Mangal,Grocery,Bengaluru
+MER_00062,Lanka Ltd,Travel,Lucknow
+MER_00063,"Hayre, Kota and Dugar",Travel,Pune
+MER_00064,Dada-Mitra,Healthcare,Bengaluru
+MER_00065,More-Kala,Shopping,Bengaluru
+MER_00066,"Bhalla, Sethi and Sachar",Travel,Mumbai
+MER_00067,Shankar and Sons,Education,Bhopal
+MER_00068,Badami Inc,Shopping,Indore
+MER_00069,"Dara, Tandon and Wali",Entertainment,Mumbai
+MER_00070,Ganesh-Dhar,Entertainment,Mumbai
+MER_00071,Buch LLC,Entertainment,Mumbai
+MER_00072,"Sekhon, Chanda and Mand",Travel,Bengaluru
+MER_00073,Dugar-Kadakia,Education,Bhopal
+MER_00074,Mammen-Goda,Travel,Bengaluru
+MER_00075,Tiwari-Sharma,Travel,Mumbai
+MER_00076,Loke-Tara,Grocery,Jaipur
+MER_00077,Chowdhury Group,Shopping,Bhopal
+MER_00078,Gade Ltd,Grocery,Hyderabad
+MER_00079,"Bakshi, Wadhwa and Roy",Utilities,Bengaluru
+MER_00080,Divan-Kapadia,Travel,Delhi
+MER_00081,Shere-Sethi,Grocery,Delhi
+MER_00082,Sani Group,Grocery,Jabalpur
+MER_00083,"Naik, Ray and Guha",Food,Indore
+MER_00084,Sidhu Inc,Healthcare,Mumbai
+MER_00085,Mallick Inc,Healthcare,Jaipur
+MER_00086,"Batra, Parikh and Dua",Entertainment,Indore
+MER_00087,Yadav-Bhatnagar,Utilities,Hyderabad
+MER_00088,Pillai LLC,Healthcare,Delhi
+MER_00089,"Venkataraman, Bath and Bansal",Shopping,Hyderabad
+MER_00090,Doshi Group,Shopping,Hyderabad
+MER_00091,"Gokhale, Dave and Bhatti",Travel,Hyderabad
+MER_00092,Grewal-Nagarajan,Shopping,Bhopal
+MER_00093,Hayer-Dar,Grocery,Bhopal
+MER_00094,Bala-Mitra,Travel,Pune
+MER_00095,Dasgupta and Sons,Shopping,Lucknow
+MER_00096,Wadhwa-Chadha,Healthcare,Bengaluru
+MER_00097,Gala-Banerjee,Entertainment,Jaipur
+MER_00098,Dara and Sons,Grocery,Delhi
+MER_00099,Pal-Panchal,Grocery,Bengaluru
+MER_00100,"Dube, Vasa and Raman",Education,Bhopal
+MER_00101,Bala PLC,Food,Bengaluru
+MER_00102,"Grewal, Sundaram and Koshy",Food,Pune
+MER_00103,Datta-Prakash,Travel,Mumbai
+MER_00104,"Pandey, Kala and Keer",Education,Pune
+MER_00105,Gara and Sons,Travel,Bengaluru
+MER_00106,"Savant, Karan and Gupta",Travel,Jabalpur
+MER_00107,"Ghosh, Agarwal and Mani",Travel,Hyderabad
+MER_00108,Som-Kapadia,Education,Jaipur
+MER_00109,Kar-Dayal,Food,Jabalpur
+MER_00110,Sampath Group,Travel,Mumbai
+MER_00111,Tripathi LLC,Food,Jabalpur
+MER_00112,Singh Group,Utilities,Bengaluru
+MER_00113,Bawa PLC,Shopping,Hyderabad
+MER_00114,Bath-Vaidya,Entertainment,Bengaluru
+MER_00115,Ramachandran PLC,Travel,Indore
+MER_00116,Dara-Tiwari,Utilities,Indore
+MER_00117,Iyengar Group,Food,Jaipur
+MER_00118,Chaudhary Inc,Grocery,Bengaluru
+MER_00119,Dash-Dugal,Utilities,Bengaluru
+MER_00120,Chaudhry-Pandya,Travel,Delhi
+MER_00121,"Kapadia, Goswami and Chakraborty",Travel,Bhopal
+MER_00122,Saran-Lala,Food,Delhi
+MER_00123,"Kuruvilla, Rau and Sridhar",Education,Lucknow
+MER_00124,Nair Group,Food,Jaipur
+MER_00125,Deep-Dhillon,Entertainment,Jabalpur
+MER_00126,Kalita Ltd,Utilities,Bhopal
+MER_00127,Dhar and Sons,Healthcare,Bhopal
+MER_00128,"Trivedi, Badal and Cherian",Shopping,Bengaluru
+MER_00129,"Master, Kulkarni and Dube",Healthcare,Hyderabad
+MER_00130,Dube-Gour,Utilities,Indore
+MER_00131,Pandya Group,Shopping,Jaipur
+MER_00132,Purohit and Sons,Utilities,Mumbai
+MER_00133,"Nazareth, Kakar and Prabhu",Shopping,Delhi
+MER_00134,"Bawa, Ramachandran and Kibe",Grocery,Pune
+MER_00135,"Srinivas, Konda and Bhavsar",Travel,Delhi
+MER_00136,"Contractor, Wali and Bhakta",Travel,Bhopal
+MER_00137,Ranganathan-Swamy,Grocery,Indore
+MER_00138,Cheema-Keer,Travel,Hyderabad
+MER_00139,Sunder Ltd,Food,Pune
+MER_00140,Karnik-Mody,Education,Delhi
+MER_00141,Naik and Sons,Healthcare,Hyderabad
+MER_00142,Bora and Sons,Food,Jabalpur
+MER_00143,Ghosh-Rattan,Education,Bengaluru
+MER_00144,"Bhandari, Trivedi and Mangat",Entertainment,Bengaluru
+MER_00145,"Rastogi, Karnik and Solanki",Education,Bhopal
+MER_00146,"Pau, Raju and Bhatnagar",Education,Mumbai
+MER_00147,Malhotra-Soni,Education,Mumbai
+MER_00148,Pathak LLC,Food,Delhi
+MER_00149,Bora-Ghosh,Travel,Jaipur
+MER_00150,"Bhavsar, Pillay and Chadha",Grocery,Bengaluru
+MER_00151,Loyal-Bora,Shopping,Jaipur
+MER_00152,Oommen LLC,Travel,Jabalpur
+MER_00153,Magar-Badal,Food,Jabalpur
+MER_00154,"Chand, Prashad and Kakar",Education,Jaipur
+MER_00155,"Nagi, Seshadri and Taneja",Education,Lucknow
+MER_00156,Goyal-Bhasin,Travel,Bengaluru
+MER_00157,Acharya-Devan,Food,Bengaluru
+MER_00158,Kulkarni and Sons,Grocery,Indore
+MER_00159,Dutt-Aurora,Grocery,Bhopal
+MER_00160,Taneja Inc,Shopping,Mumbai
+MER_00161,Chakraborty and Sons,Shopping,Bhopal
+MER_00162,Borah-Jaggi,Healthcare,Lucknow
+MER_00163,"Kohli, Sani and Raval",Healthcare,Jaipur
+MER_00164,Wali-Setty,Healthcare,Mumbai
+MER_00165,Bansal-Virk,Healthcare,Delhi
+MER_00166,Kale-Borah,Travel,Delhi
+MER_00167,Sandhu Group,Healthcare,Lucknow
+MER_00168,Kashyap-Buch,Education,Lucknow
+MER_00169,"Goyal, Deo and Sarma",Utilities,Lucknow
+MER_00170,"Ramachandran, Bala and Sharma",Entertainment,Lucknow
+MER_00171,Wali-Warrior,Food,Lucknow
+MER_00172,"Soman, Salvi and Pandey",Grocery,Mumbai
+MER_00173,Johal Ltd,Entertainment,Bhopal
+MER_00174,"More, Jain and D’Alia",Education,Jaipur
+MER_00175,"Chand, Raja and Narasimhan",Healthcare,Lucknow
+MER_00176,Guha-Balasubramanian,Education,Bengaluru
+MER_00177,"Natt, Gopal and Kaul",Grocery,Bengaluru
+MER_00178,Dhillon Inc,Healthcare,Hyderabad
+MER_00179,Dara PLC,Education,Jaipur
+MER_00180,Pandey Inc,Shopping,Pune
+MER_00181,Sunder-Radhakrishnan,Utilities,Jabalpur
+MER_00182,Mandal-Shan,Travel,Hyderabad
+MER_00183,Srinivasan-Amble,Shopping,Pune
+MER_00184,"Bedi, Agarwal and Dey",Healthcare,Indore
+MER_00185,Shetty-Randhawa,Healthcare,Delhi
+MER_00186,More-Saran,Travel,Hyderabad
+MER_00187,Rattan-Mishra,Education,Hyderabad
+MER_00188,"Sem, Sengupta and More",Entertainment,Jaipur
+MER_00189,Saini and Sons,Grocery,Hyderabad
+MER_00190,Palan-Sandhu,Education,Bengaluru
+MER_00191,"Bandi, Kurian and Narayanan",Grocery,Jabalpur
+MER_00192,Bajaj Group,Education,Bengaluru
+MER_00193,Pandit LLC,Food,Pune
+MER_00194,"Kannan, Singhal and Issac",Grocery,Bhopal
+MER_00195,Raju LLC,Education,Bengaluru
+MER_00196,"Sandhu, Grewal and Shetty",Travel,Lucknow
+MER_00197,Brar-Choudhary,Food,Bhopal
+MER_00198,"Parmar, Devan and Rai",Shopping,Hyderabad
+MER_00199,Nagi and Sons,Utilities,Mumbai
+MER_00200,Prabhakar PLC,Education,Hyderabad
+MER_00201,Anand-Gola,Travel,Jaipur
+MER_00202,Palla-Choudhary,Travel,Lucknow
+MER_00203,Wadhwa and Sons,Travel,Bhopal
+MER_00204,Sachdev-Jhaveri,Shopping,Jabalpur
+MER_00205,Mistry-Keer,Grocery,Hyderabad
+MER_00206,Murthy PLC,Entertainment,Mumbai
+MER_00207,Vohra-Nayak,Shopping,Hyderabad
+MER_00208,"Ramaswamy, Palla and Manda",Entertainment,Bhopal
+MER_00209,Saran-Kota,Shopping,Jabalpur
+MER_00210,Narayanan-Lala,Education,Pune
+MER_00211,Kant-Mohanty,Food,Hyderabad
+MER_00212,"Kurian, Bora and Mody",Shopping,Jaipur
+MER_00213,"Dara, Randhawa and Konda",Entertainment,Bhopal
+MER_00214,"Kibe, Kuruvilla and Majumdar",Food,Jaipur
+MER_00215,"Seshadri, Mane and Kara",Food,Pune
+MER_00216,"Madan, Rout and Lalla",Entertainment,Jaipur
+MER_00217,Vora Ltd,Travel,Delhi
+MER_00218,"Garg, Dhingra and Kapur",Healthcare,Bhopal
+MER_00219,Narasimhan PLC,Entertainment,Lucknow
+MER_00220,Dave-Sood,Grocery,Lucknow
+MER_00221,"Kamdar, Walia and Vig",Utilities,Delhi
+MER_00222,"Madan, Chaudhry and Krish",Food,Lucknow
+MER_00223,Chawla Inc,Shopping,Pune
+MER_00224,"Sehgal, Dayal and Bhat",Food,Pune
+MER_00225,"Ghose, Contractor and Srinivas",Grocery,Jabalpur
+MER_00226,Srinivas LLC,Travel,Hyderabad
+MER_00227,Venkataraman-Pall,Grocery,Mumbai
+MER_00228,Mangat Ltd,Food,Hyderabad
+MER_00229,"Sachar, Prabhakar and Nayar",Shopping,Bhopal
+MER_00230,Deo-Dass,Grocery,Jaipur
+MER_00231,Konda Inc,Shopping,Pune
+MER_00232,Mittal LLC,Shopping,Delhi
+MER_00233,"Sant, Modi and Raj",Shopping,Jabalpur
+MER_00234,Divan Ltd,Utilities,Delhi
+MER_00235,"Kapoor, Bhagat and Bala",Grocery,Lucknow
+MER_00236,Parekh Inc,Education,Pune
+MER_00237,Contractor and Sons,Education,Pune
+MER_00238,"Shenoy, Nath and Ramaswamy",Shopping,Bengaluru
+MER_00239,Wadhwa-Ramanathan,Travel,Hyderabad
+MER_00240,Narayanan PLC,Education,Jaipur
+MER_00241,Sinha-Agate,Utilities,Jaipur
+MER_00242,"Sani, Brar and Kamdar",Education,Bengaluru
+MER_00243,Lal Ltd,Food,Lucknow
+MER_00244,Misra-Gulati,Food,Delhi
+MER_00245,Narang-Ranganathan,Utilities,Jabalpur
+MER_00246,Kant-Chad,Grocery,Lucknow
+MER_00247,Kapoor PLC,Utilities,Indore
+MER_00248,"Prabhakar, Bava and Jayaraman",Utilities,Mumbai
+MER_00249,Goswami-Halder,Grocery,Pune
+MER_00250,Dugar-Deshmukh,Utilities,Mumbai
+MER_00251,Kothari and Sons,Grocery,Pune
+MER_00252,Shankar-Master,Education,Jabalpur
+MER_00253,Lanka Group,Shopping,Hyderabad
+MER_00254,Chokshi Inc,Grocery,Jabalpur
+MER_00255,Kata-Seshadri,Utilities,Jaipur
+MER_00256,"Sagar, Thaman and Randhawa",Entertainment,Lucknow
+MER_00257,"Bala, Bali and Murthy",Food,Jaipur
+MER_00258,"Dhaliwal, Mand and Raj",Education,Bengaluru
+MER_00259,"Bedi, Dua and Chakraborty",Utilities,Mumbai
+MER_00260,"Sur, Sarma and Mangal",Healthcare,Indore
+MER_00261,Shroff LLC,Entertainment,Bengaluru
+MER_00262,Barad LLC,Healthcare,Delhi
+MER_00263,Nagar Inc,Utilities,Lucknow
+MER_00264,Kari PLC,Entertainment,Bhopal
+MER_00265,Batta-Gade,Education,Indore
+MER_00266,Mand Group,Grocery,Jaipur
+MER_00267,Nigam-Golla,Entertainment,Lucknow
+MER_00268,Nayar-Dutta,Food,Jaipur
+MER_00269,Iyer and Sons,Travel,Mumbai
+MER_00270,"Dua, Kaur and Andra",Food,Bengaluru
+MER_00271,Babu and Sons,Utilities,Jaipur
+MER_00272,Rattan-Chokshi,Utilities,Mumbai
+MER_00273,Jayaraman Inc,Education,Jabalpur
+MER_00274,Bains and Sons,Utilities,Lucknow
+MER_00275,Kulkarni Group,Grocery,Lucknow
+MER_00276,Sastry-Bir,Entertainment,Bengaluru
+MER_00277,"Das, Sangha and Shan",Healthcare,Mumbai
+MER_00278,Anne-Sarma,Grocery,Bengaluru
+MER_00279,Dhar-Sridhar,Food,Mumbai
+MER_00280,"Palan, Murty and Krish",Entertainment,Lucknow
+MER_00281,"Bhandari, Ghose and Mall",Healthcare,Hyderabad
+MER_00282,"Prabhakar, Kade and Bhalla",Healthcare,Bhopal
+MER_00283,Ghose and Sons,Healthcare,Indore
+MER_00284,"Kuruvilla, Sura and Garde",Travel,Bengaluru
+MER_00285,Balakrishnan and Sons,Shopping,Bhopal
+MER_00286,Deep-Batra,Travel,Mumbai
+MER_00287,Zachariah LLC,Shopping,Lucknow
+MER_00288,Bir-Babu,Grocery,Indore
+MER_00289,Sha Ltd,Shopping,Bengaluru
+MER_00290,Gade Ltd,Utilities,Bengaluru
+MER_00291,Master Inc,Healthcare,Indore
+MER_00292,Bhardwaj-Sarna,Healthcare,Mumbai
+MER_00293,"Sachdev, Lad and Shere",Education,Delhi
+MER_00294,"Chaudry, Soni and Tandon",Food,Bhopal
+MER_00295,Lad-Sachdev,Travel,Bhopal
+MER_00296,Goswami LLC,Shopping,Delhi
+MER_00297,Raju LLC,Travel,Lucknow
+MER_00298,"Karan, Yadav and Sastry",Grocery,Lucknow
+MER_00299,Singh Ltd,Entertainment,Jaipur
+MER_00300,Nori PLC,Travel,Jaipur
