@@ -32,17 +32,45 @@ interface RiskAssessment {
   reasons: string;
   createdAt: string;
 }
+interface PageResponse<T> {
+  content: T[];
+  page: number;
+  size: number;
+  totalElements: number;
+  totalPages: number;
+  sortBy: string;
+  sortDirection: string;
+}
+interface TransactionSummary {
+  totalCount: number;
+  fraudCount: number;
+  normalCount: number;
+}
+interface RiskResult {
+  fraud_probability: number;
+  risk_score: number;
+  risk_level: string;
+  reasons: string[];
+  assessment_id: number;
+  created_at: string;
+  assessment_source: "FRESH" | "CACHED" | "REASSESSMENT";
+  reassessment_reason: string | null;
+}
 
 function App() {
   const [riskAssessments, setRiskAssessments] =
   useState<RiskAssessment[]>([]);
+const [transactionSummary, setTransactionSummary] =
+  useState<TransactionSummary>({ totalCount: 0, fraudCount: 0, normalCount: 0 });
   const [transactions, setTransactions] = useState<Transaction[]>([]);
   const [loading, setLoading] = useState(true);
+const [page, setPage] = useState(0);
+const [totalPages, setTotalPages] = useState(0);
   const [selectedTransaction, setSelectedTransaction] =
   useState<Transaction | null>(null);
 const [selectedCase, setSelectedCase] = useState<FraudCase | null>(null);
 const [caseUpdating, setCaseUpdating] = useState(false);
-const [riskAssessment, setRiskAssessment] = useState<any>(null);
+const [riskAssessment, setRiskAssessment] = useState<RiskResult | null>(null);
 const [riskLoading, setRiskLoading] = useState(false);
 const [cases, setCases] = useState<FraudCase[]>([]);
 const [searchTerm, setSearchTerm] = useState("");
@@ -52,34 +80,53 @@ const [fraudFilter, setFraudFilter] = useState("ALL");
 useEffect(() => {
   const loadData = async () => {
     try {
-      const [
-  transactionsResponse,
-  casesResponse,
-  riskAssessmentsResponse,
-] = await Promise.all([
-  axios.get<Transaction[]>("http://localhost:8080/api/transactions"),
-  axios.get<FraudCase[]>("http://localhost:8080/api/cases"),
-  axios.get<RiskAssessment[]>(
-    "http://localhost:8080/api/risk-assessments"
-  ),
-]);
-
-      setTransactions(transactionsResponse.data);
-      setCases(casesResponse.data);
-      setRiskAssessments(riskAssessmentsResponse.data);
+      setLoading(true);
+      const response = await axios.get<PageResponse<Transaction>>(
+        "http://localhost:8080/api/transactions/search",
+        {
+          params: {
+            page,
+            size: 100,
+            search: searchTerm || undefined,
+            fraud: fraudFilter === "ALL" ? undefined : fraudFilter === "FRAUD",
+            riskLevel: riskFilter === "ALL" ? undefined : riskFilter,
+          },
+        }
+      );
+      setTransactions(response.data.content);
+      setTotalPages(response.data.totalPages);
     } catch (error) {
-      console.error("Failed to load dashboard data:", error);
+      console.error("Failed to load transactions:", error);
     } finally {
       setLoading(false);
     }
   };
 
   loadData();
+}, [page, searchTerm, fraudFilter, riskFilter]);
+
+useEffect(() => {
+  const loadSupportingData = async () => {
+    try {
+      const [casesResponse, riskAssessmentsResponse, summaryResponse] = await Promise.all([
+        axios.get<FraudCase[]>("http://localhost:8080/api/cases"),
+        axios.get<RiskAssessment[]>("http://localhost:8080/api/risk-assessments"),
+        axios.get<TransactionSummary>("http://localhost:8080/api/transactions/summary"),
+      ]);
+      setCases(casesResponse.data);
+      setRiskAssessments(riskAssessmentsResponse.data);
+      setTransactionSummary(summaryResponse.data);
+    } catch (error) {
+      console.error("Failed to load investigation metadata:", error);
+    }
+  };
+  loadSupportingData();
 }, []);
 
-  const fraudCount = transactions.filter((t) => t.fraud).length;
-  const normalCount = transactions.filter((t) => !t.fraud).length;
-  
+useEffect(() => {
+  setPage(0);
+}, [searchTerm, fraudFilter, riskFilter]);
+
 const investigateTransaction = async (transactionId: string) => {
   try {
     setRiskLoading(true);
@@ -87,7 +134,7 @@ const investigateTransaction = async (transactionId: string) => {
     setSelectedCase(null);
 
     const [riskResponse, casesResponse] = await Promise.all([
-      axios.get(
+      axios.get<RiskResult>(
         `http://localhost:8080/api/risk/${transactionId}`
       ),
       axios.get<FraudCase[]>(
@@ -110,6 +157,23 @@ const investigateTransaction = async (transactionId: string) => {
   } catch (error) {
     console.error("Investigation failed:", error);
     alert("Failed to load investigation data.");
+  } finally {
+    setRiskLoading(false);
+  }
+};
+
+const reassessTransaction = async () => {
+  if (!selectedTransaction) return;
+  try {
+    setRiskLoading(true);
+    const response = await axios.post<RiskResult>(
+      `http://localhost:8080/api/risk/${selectedTransaction.transactionId}/reassess`,
+      { reason: "Investigator requested a fresh assessment" }
+    );
+    setRiskAssessment(response.data);
+  } catch (error) {
+    console.error("Risk reassessment failed:", error);
+    alert("Failed to reassess transaction risk.");
   } finally {
     setRiskLoading(false);
   }
@@ -156,14 +220,6 @@ const filteredTransactions = transactions.filter((transaction) => {
   return matchesSearch && matchesFraud && matchesRisk;
 });
 
-const fraudTransactions = transactions.filter(
-  (transaction) => transaction.fraud
-).length;
-
-const normalTransactions = transactions.filter(
-  (transaction) => !transaction.fraud
-).length;
-
 const openCases = cases.filter(
   (fraudCase) => fraudCase.status !== "RESOLVED"
 ).length;
@@ -189,7 +245,7 @@ const openCases = cases.filter(
   </div>
 
   <div className="card-value high">
-    {fraudTransactions}
+    {transactionSummary.fraudCount}
   </div>
 </div>
 
@@ -199,7 +255,7 @@ const openCases = cases.filter(
   </div>
 
   <div className="card-value normal">
-    {normalTransactions}
+    {transactionSummary.normalCount}
   </div>
 </div>
 
@@ -347,6 +403,16 @@ const openCases = cases.filter(
           
 
         )}
+
+        <div className="pagination-controls">
+          <button disabled={page <= 0 || loading} onClick={() => setPage(page - 1)}>
+            Previous
+          </button>
+          <span>Page {totalPages === 0 ? 0 : page + 1} of {totalPages}</span>
+          <button disabled={page + 1 >= totalPages || loading} onClick={() => setPage(page + 1)}>
+            Next
+          </button>
+        </div>
         {riskLoading && (
   <div className="investigation-panel">
     <h2>Analyzing Transaction...</h2>
@@ -361,6 +427,9 @@ const openCases = cases.filter(
       <div>
         <h2>Transaction Investigation</h2>
         <p>{selectedTransaction.transactionId}</p>
+        <small>
+          {riskAssessment.assessment_source} · {new Date(riskAssessment.created_at).toLocaleString()}
+        </small>
       </div>
 
       <button
@@ -370,6 +439,9 @@ const openCases = cases.filter(
         }}
       >
         Close
+      </button>
+      <button disabled={riskLoading} onClick={reassessTransaction}>
+        Reassess
       </button>
     </div>
 

@@ -1,5 +1,5 @@
 import pandas as pd
-import numpy as np
+from behavior_feature_calculator import calculate_behavior_features
 
 # ============================================================
 # 1. LOAD DATA
@@ -59,103 +59,39 @@ transactions["is_night"] = (
 
 
 # ============================================================
-# 5. TRANSACTION VELOCITY
+# 5. HISTORY-BASED BEHAVIOR FEATURES
 # ============================================================
 
-# Number of previous transactions from the same customer
-# within the previous 1 hour.
-
-transactions["transactions_last_1h_calculated"] = 0
-
-transactions["transactions_last_24h_calculated"] = 0
-
-for customer_id, group in transactions.groupby("customer_id"):
-
-    timestamps = group["timestamp"].values
-
-    for i in range(len(group)):
-
-        current_time = timestamps[i]
-
-        one_hour_ago = (
-            current_time
-            - np.timedelta64(1, "h")
+# Each row uses only earlier timestamps for that customer. Equal-time
+# transactions do not count as prior history in training or online inference.
+behavior_features = {}
+for customer_id, group in transactions.groupby("customer_id", sort=False):
+    history = []
+    for index, row in group.iterrows():
+        average = row["avg_transaction_amount"]
+        calculated = calculate_behavior_features(
+            amount=float(row["amount"]),
+            average_amount=None if pd.isna(average) else float(average),
+            device_id=None if pd.isna(row["device_id"]) else str(row["device_id"]),
+            beneficiary_id=None if pd.isna(row["beneficiary_id"]) else str(row["beneficiary_id"]),
+            timestamp=row["timestamp"].to_pydatetime(),
+            prior_transactions=history,
         )
+        behavior_features[index] = calculated
+        history.append({
+            "timestamp": row["timestamp"].to_pydatetime(),
+            "device_id": None if pd.isna(row["device_id"]) else str(row["device_id"]),
+            "beneficiary_id": None if pd.isna(row["beneficiary_id"]) else str(row["beneficiary_id"]),
+        })
 
-        one_day_ago = (
-            current_time
-            - np.timedelta64(1, "D")
-        )
-
-        transactions.loc[
-            group.index[i],
-            "transactions_last_1h_calculated"
-        ] = (
-            (timestamps[:i] >= one_hour_ago)
-            &
-            (timestamps[:i] < current_time)
-        ).sum()
-
-        transactions.loc[
-            group.index[i],
-            "transactions_last_24h_calculated"
-        ] = (
-            (timestamps[:i] >= one_day_ago)
-            &
-            (timestamps[:i] < current_time)
-        ).sum()
-
-
-# ============================================================
-# 6. NEW DEVICE
-# ============================================================
-
-transactions["new_device_calculated"] = False
-
-for customer_id, group in transactions.groupby("customer_id"):
-
-    seen_devices = set()
-
-    for index in group.index:
-
-        device = transactions.loc[
-            index,
-            "device_id"
-        ]
-
-        if device not in seen_devices:
-            transactions.loc[
-                index,
-                "new_device_calculated"
-            ] = True
-
-        seen_devices.add(device)
-
-
-# ============================================================
-# 7. NEW BENEFICIARY
-# ============================================================
-
-transactions["new_beneficiary_calculated"] = False
-
-for customer_id, group in transactions.groupby("customer_id"):
-
-    seen_beneficiaries = set()
-
-    for index in group.index:
-
-        beneficiary = transactions.loc[
-            index,
-            "beneficiary_id"
-        ]
-
-        if beneficiary not in seen_beneficiaries:
-            transactions.loc[
-                index,
-                "new_beneficiary_calculated"
-            ] = True
-
-        seen_beneficiaries.add(beneficiary)
+for feature_name in (
+    "amount_ratio", "new_device_calculated", "new_beneficiary_calculated",
+    "transactions_last_1h_calculated", "transactions_last_24h_calculated",
+    "time_since_last_transaction_minutes", "beneficiary_transaction_count",
+):
+    transactions[feature_name] = pd.Series(
+        {index: values[feature_name] for index, values in behavior_features.items()}
+    )
 
 
 # ============================================================
@@ -190,65 +126,6 @@ for customer_id, group in transactions.groupby("customer_id"):
 # ============================================================
 # 9. PREVIOUS TRANSACTION TIME
 # ============================================================
-
-transactions["time_since_last_transaction_minutes"] = np.nan
-
-for customer_id, group in transactions.groupby("customer_id"):
-
-    previous_time = None
-
-    for index in group.index:
-
-        current_time = transactions.loc[
-            index,
-            "timestamp"
-        ]
-
-        if previous_time is not None:
-
-            difference = (
-                current_time - previous_time
-            ).total_seconds() / 60
-
-            transactions.loc[
-                index,
-                "time_since_last_transaction_minutes"
-            ] = difference
-
-        previous_time = current_time
-
-
-# ============================================================
-# 10. BENEFICIARY HISTORY
-# ============================================================
-
-transactions["beneficiary_transaction_count"] = 0
-
-for customer_id, group in transactions.groupby("customer_id"):
-
-    beneficiary_counts = {}
-
-    for index in group.index:
-
-        beneficiary = transactions.loc[
-            index,
-            "beneficiary_id"
-        ]
-
-        previous_count = beneficiary_counts.get(
-            beneficiary,
-            0
-        )
-
-        transactions.loc[
-            index,
-            "beneficiary_transaction_count"
-        ] = previous_count
-
-        beneficiary_counts[beneficiary] = (
-            previous_count + 1
-        )
-
 
 # ============================================================
 # 11. CREATE FINAL ML DATASET

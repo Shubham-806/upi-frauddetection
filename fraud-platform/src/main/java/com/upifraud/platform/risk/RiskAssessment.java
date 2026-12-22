@@ -38,4 +38,7 @@ public class RiskAssessment {
 
     @Column(name = "created_at")
     private LocalDateTime createdAt;
+
+    @Column(name = "reassessment_reason", length = 500)
+    private String reassessmentReason;
 }

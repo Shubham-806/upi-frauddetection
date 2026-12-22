@@ -6,7 +6,6 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/risk-assessments")
-@CrossOrigin(origins = "http://localhost:5173")
 public class RiskAssessmentController {
 
     private final RiskAssessmentRepository repository;
@@ -24,7 +23,7 @@ public class RiskAssessmentController {
     public List<RiskAssessment> getByTransaction(
             @PathVariable String transactionId) {
 
-        return repository.findByTransactionIdOrderByCreatedAtDesc(
+        return repository.findByTransactionIdOrderByCreatedAtDescAssessmentIdDesc(
                 transactionId
         );
     }

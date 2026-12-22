@@ -5,9 +5,9 @@ services:
     container_name: upi-postgres
 
     environment:
-      POSTGRES_DB: upi_fraud
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: ${POSTGRES_DB:-upi_fraud}
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
 
     ports:
       - "5432:5432"

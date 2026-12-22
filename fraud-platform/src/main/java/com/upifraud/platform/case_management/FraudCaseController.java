@@ -1,48 +1,42 @@
 package com.upifraud.platform.case_management;
 
-import org.springframework.web.bind.annotation.*;
-
-import java.time.LocalDateTime;
 import java.util.List;
+import jakarta.validation.Valid;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/api/cases")
 public class FraudCaseController {
+    private final FraudCaseService service;
 
-    private final FraudCaseRepository repository;
-
-    public FraudCaseController(FraudCaseRepository repository) {
-        this.repository = repository;
+    public FraudCaseController(FraudCaseService service) {
+        this.service = service;
     }
 
     @GetMapping
-    public List<FraudCase> getCases() {
-        return repository.findAll();
+    public List<FraudCaseResponse> getCases() {
+        return service.findAll();
     }
 
     @GetMapping("/{id}")
-    public FraudCase getCase(@PathVariable Long id) {
-        return repository.findById(id).orElseThrow();
+    public FraudCaseResponse getCase(@PathVariable Long id) {
+        return service.findById(id);
     }
 
     @PutMapping("/{id}")
-    public FraudCase updateCase(
+    public FraudCaseResponse updateCase(
             @PathVariable Long id,
-            @RequestBody FraudCase updatedCase) {
+            @Valid @RequestBody FraudCaseUpdateRequest request) {
+        return service.update(id, request);
+    }
 
-        FraudCase existingCase = repository
-                .findById(id)
-                .orElseThrow();
-
-        existingCase.setStatus(updatedCase.getStatus());
-        existingCase.setPriority(updatedCase.getPriority());
-        existingCase.setAssignedTo(updatedCase.getAssignedTo());
-        existingCase.setInvestigatorNotes(
-                updatedCase.getInvestigatorNotes()
-        );
-        existingCase.setDecision(updatedCase.getDecision());
-        existingCase.setUpdatedAt(LocalDateTime.now());
-
-        return repository.save(existingCase);
+    @GetMapping("/{id}/audit")
+    public List<InvestigationAuditEvent> getAuditHistory(@PathVariable Long id) {
+        return service.auditHistory(id);
     }
 }
